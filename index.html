@@ -11,7 +11,7 @@ return{make:async(o,sv)=>{const n=sv||{s:rnd(16),w:rnd(32)};await call(n.s,'POST
 read:async s=>{const r=await call(s,'GET','');const o=await open(s,r.c);if(r.thanks[0])try{o.th=(await open(s,r.thanks[0])).n}catch(e){}return o},
 seen:s=>call(s,'POST','/seen',{}),ask:s=>call(s,'POST','/ask',{}),thanks:async(s,n)=>call(s,'POST','/thanks',{c:await lock(s,{n})}),
 status:async v=>{const r=await call(v.s,'GET','/status',null,v.w);r.names=[];for(const c of r.thanks)try{r.names.push(String((await open(v.s,c)).n))}catch(e){}return r},
-drop:v=>call(v.s,'DELETE','',null,v.w),hash:()=>(location.hash.match(/^#s=([A-Za-z0-9]{16})$/)||[])[1]}})();</script><script>if(location.protocol=="http:"&&location.hostname.endsWith("insangdeung.com"))location.replace("https://insangdeung.com/"+location.search+location.hash)</script><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+drop:v=>call(v.s,'DELETE','',null,v.w),hash:()=>(location.hash.match(/^#s=([A-Za-z0-9]{16})$/)||[])[1]}})();</script><script>if(location.protocol=="http:"&&location.hostname.endsWith("insangdeung.com"))location.replace("https://insangdeung.com/"+location.search+location.hash)</script><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
 <style>
